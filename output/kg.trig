@@ -1,0 +1,325 @@
+@prefix ex: <http://example.org/kg/> .
+@prefix stl: <http://example.org/stl/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/graph/inferences> {
+    ex:human_1 ex:isAtRisk true .
+
+    ex:robot_1 ex:requiresIntervention true ;
+        ex:requiresManualInspection true ;
+        ex:requiresProtectiveSlowdown true ;
+        ex:requiresRecharge true ;
+        ex:requiresSupervisorReview true .
+}
+
+<http://example.org/graph/signals> {
+    ex:battery_robot a ex:SignalDefinition ;
+        ex:hasSubject ex:robot_1 ;
+        ex:observedProperty "battery_level" ;
+        ex:source "simulator" ;
+        ex:unit "ratio" .
+
+    ex:distance_robot_human a ex:SignalDefinition ;
+        ex:hasObject ex:human_1 ;
+        ex:hasSubject ex:robot_1 ;
+        ex:observedProperty "distance" ;
+        ex:source "simulator" ;
+        ex:unit "meter" .
+
+    ex:distance_robot_obstacle a ex:SignalDefinition ;
+        ex:hasObject ex:obstacle_1 ;
+        ex:hasSubject ex:robot_1 ;
+        ex:observedProperty "obstacle_distance" ;
+        ex:source "simulator" ;
+        ex:unit "meter" .
+
+    ex:emergency_stop a ex:SignalDefinition ;
+        ex:hasSubject ex:robot_1 ;
+        ex:observedProperty "emergency_stop_state" ;
+        ex:source "simulator" ;
+        ex:unit "boolean_flag" .
+
+    ex:force_gripper a ex:SignalDefinition ;
+        ex:hasObject ex:payload_1 ;
+        ex:hasSubject ex:robot_1 ;
+        ex:observedProperty "grip_force" ;
+        ex:source "simulator" ;
+        ex:unit "newton" .
+
+    ex:speed_robot a ex:SignalDefinition ;
+        ex:hasSubject ex:robot_1 ;
+        ex:observedProperty "speed" ;
+        ex:source "simulator" ;
+        ex:unit "meter_per_second" .
+
+    ex:temperature_robot a ex:SignalDefinition ;
+        ex:hasSubject ex:robot_1 ;
+        ex:observedProperty "controller_temperature" ;
+        ex:source "simulator" ;
+        ex:unit "celsius" .
+
+    ex:obstacle_1 a ex:Entity .
+
+    ex:payload_1 a ex:Entity .
+
+    ex:human_1 a ex:Human .
+
+    ex:robot_1 a ex:Robot .
+}
+
+<http://example.org/graph/events> {
+    ex:event_0ae22a5866d548c6a679a169270371ed a ex:ThermalRecoveryViolation ;
+        ex:involves ex:robot_1 ;
+        ex:robustness -4e+00 ;
+        ex:severity "high" ;
+        ex:truthValue false ;
+        ex:violatesFormula ex:phi_thermal_recovery_window ;
+        time:hasTime ex:interval_event_0ae22a5866d548c6a679a169270371ed .
+
+    ex:event_3c3ab04589374d75a096fc5ca4898530 a ex:GripperForceViolation ;
+        ex:involves ex:payload_1,
+            ex:robot_1 ;
+        ex:robustness -4e+00 ;
+        ex:severity "medium" ;
+        ex:truthValue false ;
+        ex:violatesFormula ex:phi_gripper_force_safe ;
+        time:hasTime ex:interval_event_3c3ab04589374d75a096fc5ca4898530 .
+
+    ex:event_3da6116290f54ad7a12198a4c1f4e428 a ex:BrakeResponseViolation ;
+        ex:involves ex:human_1,
+            ex:robot_1 ;
+        ex:robustness -1e-01 ;
+        ex:severity "high" ;
+        ex:truthValue false ;
+        ex:violatesFormula ex:phi_brake_response_window ;
+        time:hasTime ex:interval_event_3da6116290f54ad7a12198a4c1f4e428 .
+
+    ex:event_69d68588a44640ebab868699e2432a4f a ex:BrakeNearHumanViolation ;
+        ex:involves ex:human_1,
+            ex:robot_1 ;
+        ex:robustness -1e-01 ;
+        ex:severity "high" ;
+        ex:truthValue false ;
+        ex:violatesFormula ex:phi_close_human_requires_braking ;
+        time:hasTime ex:interval_event_69d68588a44640ebab868699e2432a4f .
+
+    ex:event_b2f2e087405540b4a1105f9822cd7056 a ex:BatteryReserveViolation ;
+        ex:involves ex:robot_1 ;
+        ex:robustness -5e-02 ;
+        ex:severity "medium" ;
+        ex:truthValue false ;
+        ex:violatesFormula ex:phi_battery_reserve ;
+        time:hasTime ex:interval_event_b2f2e087405540b4a1105f9822cd7056 .
+
+    ex:event_f210831bbc2443a59372e842c44e9e0a a ex:SafetyDistanceViolation ;
+        ex:involves ex:human_1,
+            ex:robot_1 ;
+        ex:robustness -3e-01 ;
+        ex:severity "high" ;
+        ex:truthValue false ;
+        ex:violatesFormula ex:phi_safe_distance ;
+        time:hasTime ex:interval_event_f210831bbc2443a59372e842c44e9e0a .
+
+    ex:instant_event_0ae22a5866d548c6a679a169270371ed_begin a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:02Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_0ae22a5866d548c6a679a169270371ed_end a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:02Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_3c3ab04589374d75a096fc5ca4898530_begin a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:03Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_3c3ab04589374d75a096fc5ca4898530_end a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:03Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_3da6116290f54ad7a12198a4c1f4e428_begin a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:01Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_3da6116290f54ad7a12198a4c1f4e428_end a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:02Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_69d68588a44640ebab868699e2432a4f_begin a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:01Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_69d68588a44640ebab868699e2432a4f_end a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:02Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_b2f2e087405540b4a1105f9822cd7056_begin a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:02Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_b2f2e087405540b4a1105f9822cd7056_end a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:02Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_f210831bbc2443a59372e842c44e9e0a_begin a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:01Z"^^xsd:dateTimeStamp .
+
+    ex:instant_event_f210831bbc2443a59372e842c44e9e0a_end a time:Instant ;
+        time:inXSDDateTimeStamp "1970-01-01T00:00:03Z"^^xsd:dateTimeStamp .
+
+    ex:interval_event_0ae22a5866d548c6a679a169270371ed a time:Interval ;
+        time:hasBeginning ex:instant_event_0ae22a5866d548c6a679a169270371ed_begin ;
+        time:hasEnd ex:instant_event_0ae22a5866d548c6a679a169270371ed_end .
+
+    ex:interval_event_3c3ab04589374d75a096fc5ca4898530 a time:Interval ;
+        time:hasBeginning ex:instant_event_3c3ab04589374d75a096fc5ca4898530_begin ;
+        time:hasEnd ex:instant_event_3c3ab04589374d75a096fc5ca4898530_end .
+
+    ex:interval_event_3da6116290f54ad7a12198a4c1f4e428 a time:Interval ;
+        time:hasBeginning ex:instant_event_3da6116290f54ad7a12198a4c1f4e428_begin ;
+        time:hasEnd ex:instant_event_3da6116290f54ad7a12198a4c1f4e428_end .
+
+    ex:interval_event_69d68588a44640ebab868699e2432a4f a time:Interval ;
+        time:hasBeginning ex:instant_event_69d68588a44640ebab868699e2432a4f_begin ;
+        time:hasEnd ex:instant_event_69d68588a44640ebab868699e2432a4f_end .
+
+    ex:interval_event_b2f2e087405540b4a1105f9822cd7056 a time:Interval ;
+        time:hasBeginning ex:instant_event_b2f2e087405540b4a1105f9822cd7056_begin ;
+        time:hasEnd ex:instant_event_b2f2e087405540b4a1105f9822cd7056_end .
+
+    ex:interval_event_f210831bbc2443a59372e842c44e9e0a a time:Interval ;
+        time:hasBeginning ex:instant_event_f210831bbc2443a59372e842c44e9e0a_begin ;
+        time:hasEnd ex:instant_event_f210831bbc2443a59372e842c44e9e0a_end .
+
+    ex:payload_1 a ex:Entity .
+
+    ex:human_1 a ex:Human .
+
+    ex:robot_1 a ex:Robot .
+}
+
+<http://example.org/graph/formulas> {
+    ex:phi_emergency_stop_clear a stl:STLFormula ;
+        ex:description "Emergency stop must remain disengaged during normal operation." ;
+        ex:expectedEventType ex:EmergencyStopTriggered ;
+        ex:hasSubjectRole "robot:robot_1" ;
+        ex:involves ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "critical" ;
+        stl:formulaText "always[0,2](not (emergency_stop == 1.0))" ;
+        stl:monitoredVariable ex:emergency_stop .
+
+    ex:phi_obstacle_clearance a stl:STLFormula ;
+        ex:description "The robot must either keep at least 0.8m from obstacles or slow to a crawl." ;
+        ex:expectedEventType ex:ObstacleClearanceViolation ;
+        ex:hasSubjectRole "obstacle:obstacle_1",
+            "robot:robot_1" ;
+        ex:involves ex:obstacle_1,
+            ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "high" ;
+        stl:formulaText "always[0,2]((distance_robot_obstacle > 0.8) or (speed_robot < 0.2))" ;
+        stl:monitoredVariable ex:distance_robot_obstacle,
+            ex:speed_robot .
+
+    ex:phi_robot_slow_near_human a stl:STLFormula ;
+        ex:description "Robot should stay below 0.4 m/s in the monitored interaction zone." ;
+        ex:expectedEventType ex:SpeedViolation ;
+        ex:hasSubjectRole "robot:robot_1" ;
+        ex:involves ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "medium" ;
+        stl:formulaText "always[0,3](speed_robot < 0.4)" ;
+        stl:monitoredVariable ex:speed_robot .
+
+    ex:phi_battery_reserve a stl:STLFormula ;
+        ex:description "The robot should recover to at least 25% battery reserve within 4 seconds." ;
+        ex:expectedEventType ex:BatteryReserveViolation ;
+        ex:hasSubjectRole "robot:robot_1" ;
+        ex:involves ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "medium" ;
+        stl:formulaText "eventually[0,4](battery_robot > 0.25)" ;
+        stl:monitoredVariable ex:battery_robot .
+
+    ex:phi_brake_response_window a stl:STLFormula ;
+        ex:description "Nested response rule: after entering the human zone, the robot must slow below 0.2 m/s within 1 second." ;
+        ex:expectedEventType ex:BrakeResponseViolation ;
+        ex:hasSubjectRole "human:human_1",
+            "robot:robot_1" ;
+        ex:involves ex:human_1,
+            ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "high" ;
+        stl:formulaText "always[0,2]((distance_robot_human <= 1.5) implies eventually[0,1](speed_robot < 0.2))" ;
+        stl:monitoredVariable ex:distance_robot_human,
+            ex:speed_robot .
+
+    ex:phi_close_human_requires_braking a stl:STLFormula ;
+        ex:description "If the robot is within 1.5m of the human, it must already be braking below 0.2 m/s." ;
+        ex:expectedEventType ex:BrakeNearHumanViolation ;
+        ex:hasSubjectRole "human:human_1",
+            "robot:robot_1" ;
+        ex:involves ex:human_1,
+            ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "high" ;
+        stl:formulaText "always[0,2]((distance_robot_human <= 1.5) implies (speed_robot < 0.2))" ;
+        stl:monitoredVariable ex:distance_robot_human,
+            ex:speed_robot .
+
+    ex:phi_gripper_force_safe a stl:STLFormula ;
+        ex:description "The gripper force must stay within the safe handling envelope." ;
+        ex:expectedEventType ex:GripperForceViolation ;
+        ex:hasSubjectRole "payload:payload_1",
+            "robot:robot_1" ;
+        ex:involves ex:payload_1,
+            ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "medium" ;
+        stl:formulaText "always[0,3](force_gripper <= 20.0)" ;
+        stl:monitoredVariable ex:force_gripper .
+
+    ex:phi_safe_distance a stl:STLFormula ;
+        ex:description "Robot must remain more than 1.5m away from the human for the next 5 seconds." ;
+        ex:expectedEventType ex:SafetyDistanceViolation ;
+        ex:hasSubjectRole "human:human_1",
+            "robot:robot_1" ;
+        ex:involves ex:human_1,
+            ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "high" ;
+        stl:formulaText "always[0,5](distance_robot_human > 1.5)" ;
+        stl:monitoredVariable ex:distance_robot_human .
+
+    ex:phi_thermal_recovery_window a stl:STLFormula ;
+        ex:description "Nested recovery rule: temperature and battery reserve must jointly return to nominal values within 3 seconds." ;
+        ex:expectedEventType ex:ThermalRecoveryViolation ;
+        ex:hasSubjectRole "robot:robot_1" ;
+        ex:involves ex:robot_1 ;
+        ex:logicType "STL" ;
+        ex:severityIfFalse "high" ;
+        stl:formulaText "eventually[0,3]((temperature_robot < 70.0) and (battery_robot > 0.25))" ;
+        stl:monitoredVariable ex:battery_robot,
+            ex:temperature_robot .
+
+    ex:distance_robot_obstacle a ex:SignalDefinition ;
+        ex:valueType "float" .
+
+    ex:emergency_stop a ex:SignalDefinition ;
+        ex:valueType "float" .
+
+    ex:force_gripper a ex:SignalDefinition ;
+        ex:valueType "float" .
+
+    ex:temperature_robot a ex:SignalDefinition ;
+        ex:valueType "float" .
+
+    ex:battery_robot a ex:SignalDefinition ;
+        ex:valueType "float" .
+
+    ex:obstacle_1 a ex:Entity .
+
+    ex:distance_robot_human a ex:SignalDefinition ;
+        ex:valueType "float" .
+
+    ex:payload_1 a ex:Entity .
+
+    ex:speed_robot a ex:SignalDefinition ;
+        ex:valueType "float" .
+
+    ex:human_1 a ex:Human .
+
+    ex:robot_1 a ex:Robot .
+}
+

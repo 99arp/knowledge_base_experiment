@@ -1,0 +1,9 @@
+@prefix ex: <http://example.org/kg/> .
+@prefix stl: <http://example.org/stl/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+ex:Robot a ex:Entity .
+ex:Human a ex:Entity .
+stl:STLFormula a ex:Concept .
+time:Interval a ex:Concept .
+time:Instant a ex:Concept .

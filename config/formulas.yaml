@@ -1,0 +1,130 @@
+formulas:
+  - id: phi_safe_distance
+    logic: STL
+    text: "always[0,5](distance_robot_human > 1.5)"
+    description: "Robot must remain more than 1.5m away from the human for the next 5 seconds."
+    variables:
+      distance_robot_human:
+        type: float
+    subjects:
+      robot: robot_1
+      human: human_1
+    output:
+      event_type: SafetyDistanceViolation
+      severity_if_false: high
+
+  - id: phi_robot_slow_near_human
+    logic: STL
+    text: "always[0,3](speed_robot < 0.4)"
+    description: "Robot should stay below 0.4 m/s in the monitored interaction zone."
+    variables:
+      speed_robot:
+        type: float
+    subjects:
+      robot: robot_1
+    output:
+      event_type: SpeedViolation
+      severity_if_false: medium
+
+  - id: phi_close_human_requires_braking
+    logic: STL
+    text: "always[0,2]((distance_robot_human <= 1.5) implies (speed_robot < 0.2))"
+    description: "If the robot is within 1.5m of the human, it must already be braking below 0.2 m/s."
+    variables:
+      distance_robot_human:
+        type: float
+      speed_robot:
+        type: float
+    subjects:
+      robot: robot_1
+      human: human_1
+    output:
+      event_type: BrakeNearHumanViolation
+      severity_if_false: high
+
+  - id: phi_brake_response_window
+    logic: STL
+    text: "always[0,2]((distance_robot_human <= 1.5) implies eventually[0,1](speed_robot < 0.2))"
+    description: "Nested response rule: after entering the human zone, the robot must slow below 0.2 m/s within 1 second."
+    variables:
+      distance_robot_human:
+        type: float
+      speed_robot:
+        type: float
+    subjects:
+      robot: robot_1
+      human: human_1
+    output:
+      event_type: BrakeResponseViolation
+      severity_if_false: high
+
+  - id: phi_obstacle_clearance
+    logic: STL
+    text: "always[0,2]((distance_robot_obstacle > 0.8) or (speed_robot < 0.2))"
+    description: "The robot must either keep at least 0.8m from obstacles or slow to a crawl."
+    variables:
+      distance_robot_obstacle:
+        type: float
+      speed_robot:
+        type: float
+    subjects:
+      robot: robot_1
+      obstacle: obstacle_1
+    output:
+      event_type: ObstacleClearanceViolation
+      severity_if_false: high
+
+  - id: phi_gripper_force_safe
+    logic: STL
+    text: "always[0,3](force_gripper <= 20.0)"
+    description: "The gripper force must stay within the safe handling envelope."
+    variables:
+      force_gripper:
+        type: float
+    subjects:
+      robot: robot_1
+      payload: payload_1
+    output:
+      event_type: GripperForceViolation
+      severity_if_false: medium
+
+  - id: phi_battery_reserve
+    logic: STL
+    text: "eventually[0,4](battery_robot > 0.25)"
+    description: "The robot should recover to at least 25% battery reserve within 4 seconds."
+    variables:
+      battery_robot:
+        type: float
+    subjects:
+      robot: robot_1
+    output:
+      event_type: BatteryReserveViolation
+      severity_if_false: medium
+
+  - id: phi_thermal_recovery_window
+    logic: STL
+    text: "eventually[0,3]((temperature_robot < 70.0) and (battery_robot > 0.25))"
+    description: "Nested recovery rule: temperature and battery reserve must jointly return to nominal values within 3 seconds."
+    variables:
+      temperature_robot:
+        type: float
+      battery_robot:
+        type: float
+    subjects:
+      robot: robot_1
+    output:
+      event_type: ThermalRecoveryViolation
+      severity_if_false: high
+
+  - id: phi_emergency_stop_clear
+    logic: STL
+    text: "always[0,2](not (emergency_stop == 1.0))"
+    description: "Emergency stop must remain disengaged during normal operation."
+    variables:
+      emergency_stop:
+        type: float
+    subjects:
+      robot: robot_1
+    output:
+      event_type: EmergencyStopTriggered
+      severity_if_false: critical

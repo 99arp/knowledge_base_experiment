@@ -1,0 +1,2 @@
+"""Demo-oriented visualization entrypoints."""
+

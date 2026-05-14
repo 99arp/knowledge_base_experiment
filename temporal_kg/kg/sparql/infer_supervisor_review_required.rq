@@ -1,0 +1,16 @@
+PREFIX ex: <http://example.org/kg/>
+
+CONSTRUCT {
+  ?robot ex:requiresSupervisorReview true .
+}
+WHERE {
+  ?robot a ex:Robot .
+  {
+    ?robot ex:requiresIntervention true ;
+           ex:requiresManualInspection true .
+  }
+  UNION
+  {
+    ?robot ex:requiresEmergencyReset true .
+  }
+}

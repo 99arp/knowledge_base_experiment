@@ -1,0 +1,10 @@
+PREFIX ex: <http://example.org/kg/>
+
+CONSTRUCT {
+  ?robot ex:requiresEmergencyReset true .
+}
+WHERE {
+  ?event a ex:EmergencyStopTriggered ;
+         ex:involves ?robot .
+  ?robot a ex:Robot .
+}

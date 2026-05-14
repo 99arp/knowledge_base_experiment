@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temporal KG Live Monitor</title>
+  <link rel="stylesheet" href="/static/monitor.css">
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Runtime Dashboard</p>
+        <h1>Temporal KG Live Monitor</h1>
+        <p class="subtitle">
+          Signals, STL truth state, open temporal intervals, materialized RDF events,
+          and chained inferences in one live view.
+        </p>
+      </div>
+      <div class="status-bar">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="service-status">connecting</span>
+      </div>
+    </header>
+
+    <section class="metrics" id="metrics">
+      <div class="metric"><span>Step</span><strong id="metric-step">0</strong></div>
+      <div class="metric"><span>Signals</span><strong id="metric-signals">0</strong></div>
+      <div class="metric"><span>Formulas</span><strong id="metric-formulas">0</strong></div>
+      <div class="metric"><span>Open Intervals</span><strong id="metric-open-events">0</strong></div>
+      <div class="metric"><span>KG Events</span><strong id="metric-materialized-events">0</strong></div>
+      <div class="metric"><span>Inferences</span><strong id="metric-inferences">0</strong></div>
+    </section>
+
+    <main class="layout">
+      <section class="panel graph-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Graph Layer</p>
+            <h2>Live Knowledge Graph</h2>
+          </div>
+          <div class="panel-note" id="last-updated">waiting for data</div>
+        </div>
+        <div class="pipeline-legend">
+          <span>signals</span>
+          <span>→</span>
+          <span>formulas</span>
+          <span>→</span>
+          <span>open intervals</span>
+          <span>→</span>
+          <span>KG events</span>
+          <span>→</span>
+          <span>entities / inferred facts</span>
+        </div>
+        <div id="cy"></div>
+        <div id="graph-error" class="graph-error hidden">
+          Cytoscape.js did not load. The monitor can still show textual state,
+          but the graph view needs browser access to the Cytoscape CDN.
+        </div>
+      </section>
+
+      <section class="panel side-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Runtime State</p>
+            <h2>Current Activity</h2>
+          </div>
+        </div>
+        <div class="scroll-grid">
+          <div class="stack-block">
+            <h3>Signals</h3>
+            <div id="signals-stack" class="stack"></div>
+          </div>
+          <div class="stack-block">
+            <h3>Formulas</h3>
+            <div id="formulas-stack" class="stack"></div>
+          </div>
+          <div class="stack-block">
+            <h3>Open Intervals</h3>
+            <div id="open-events-stack" class="stack"></div>
+          </div>
+          <div class="stack-block">
+            <h3>Materialized Events</h3>
+            <div id="materialized-events-stack" class="stack"></div>
+          </div>
+          <div class="stack-block">
+            <h3>Recent Activity</h3>
+            <div id="activity-log" class="stack"></div>
+          </div>
+          <div class="stack-block">
+            <h3>Inferences</h3>
+            <div id="inferences-stack" class="stack"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/monitor.js"></script>
+</body>
+</html>

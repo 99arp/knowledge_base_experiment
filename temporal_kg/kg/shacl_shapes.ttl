@@ -1,0 +1,5 @@
+@prefix ex: <http://example.org/kg/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:TemporalEventShape a sh:NodeShape ;
+    sh:targetClass ex:SafetyDistanceViolation .

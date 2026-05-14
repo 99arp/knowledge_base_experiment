@@ -1,0 +1,17 @@
+PREFIX ex: <http://example.org/kg/>
+
+CONSTRUCT {
+  ?robot ex:requiresManualInspection true .
+}
+WHERE {
+  {
+    ?event a ex:GripperForceViolation ;
+           ex:involves ?robot .
+  }
+  UNION
+  {
+    ?event a ex:ThermalRecoveryViolation ;
+           ex:involves ?robot .
+  }
+  ?robot a ex:Robot .
+}

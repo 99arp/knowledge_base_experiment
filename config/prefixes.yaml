@@ -1,0 +1,5 @@
+prefixes:
+  ex: http://example.org/kg/
+  stl: http://example.org/stl/
+  time: http://www.w3.org/2006/time#
+  xsd: http://www.w3.org/2001/XMLSchema#

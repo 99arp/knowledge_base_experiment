@@ -1,0 +1,12 @@
+PREFIX ex: <http://example.org/kg/>
+
+CONSTRUCT {
+  ?robot ex:criticalProximityPattern true .
+}
+WHERE {
+  ?safety a ex:SafetyDistanceViolation ;
+          ex:involves ?robot .
+  ?obstacle a ex:ObstacleClearanceViolation ;
+            ex:involves ?robot .
+  ?robot a ex:Robot .
+}

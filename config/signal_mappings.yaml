@@ -1,0 +1,45 @@
+signals:
+  distance_robot_human:
+    source: simulator
+    unit: meter
+    subject: robot_1
+    object: human_1
+    observed_property: distance
+
+  speed_robot:
+    source: simulator
+    unit: meter_per_second
+    subject: robot_1
+    observed_property: speed
+
+  distance_robot_obstacle:
+    source: simulator
+    unit: meter
+    subject: robot_1
+    object: obstacle_1
+    observed_property: obstacle_distance
+
+  force_gripper:
+    source: simulator
+    unit: newton
+    subject: robot_1
+    object: payload_1
+    observed_property: grip_force
+
+  battery_robot:
+    source: simulator
+    unit: ratio
+    subject: robot_1
+    observed_property: battery_level
+
+  temperature_robot:
+    source: simulator
+    unit: celsius
+    subject: robot_1
+    observed_property: controller_temperature
+
+  emergency_stop:
+    source: simulator
+    unit: boolean_flag
+    subject: robot_1
+    observed_property: emergency_stop_state

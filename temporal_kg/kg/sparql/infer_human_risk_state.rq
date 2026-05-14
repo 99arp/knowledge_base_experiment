@@ -1,0 +1,10 @@
+PREFIX ex: <http://example.org/kg/>
+
+CONSTRUCT {
+  ?human ex:isAtRisk true .
+}
+WHERE {
+  ?event a ex:SafetyDistanceViolation ;
+         ex:involves ?human .
+  ?human a ex:Human .
+}
